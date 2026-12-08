@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full Lock Setup — KinderKiosk</title>
+  <meta name="description" content="Enable KinderKiosk Full Lock (Android Device Owner) in one click from Chrome or Edge over USB — no software to install and no factory reset.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/lang.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="">
+        <span>KinderKiosk</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/setup/" aria-current="page"><span data-i18n="en">Full Lock Setup</span><span data-i18n="nl">Volledige vergrendeling</span></a>
+        <a href="/support/"><span data-i18n="en">Support</span><span data-i18n="nl">Hulp</span></a>
+        <a href="/privacy/"><span data-i18n="en">Privacy</span><span data-i18n="nl">Privacy</span></a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="nl">NL</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-narrow subpage">
+    <section class="hero">
+      <div data-i18n="en">
+        <h1>Enable Full Lock</h1>
+        <p class="lead">One-time 2-minute setup for Android tablets and phones. Lets every Play Store game run inside Kids mode, blocks Quick Settings and the Play Store, and stays locked after a restart. Nothing gets deleted.</p>
+      </div>
+      <div data-i18n="nl">
+        <h1>Volledige vergrendeling aanzetten</h1>
+        <p class="lead">Eenmalige installatie van 2 minuten voor Android-tablets en telefoons. Laat alle Play Store-spellen werken in de kindermodus, houdt snelle instellingen en de Play Store dicht en blijft actief na herstart. Er wordt niets gewist.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="step-head">
+        <span class="step-badge">1</span>
+        <h2>
+          <span data-i18n="en">Prepare the Android device</span>
+          <span data-i18n="nl">Bereid het Android-apparaat voor</span>
+        </h2>
+      </div>
+      <div data-i18n="en">
+        <ul class="clean">
+          <li><strong>Install KinderKiosk</strong> on the tablet or phone first.</li>
+          <li><strong>Temporarily sign out of accounts:</strong> open <em>Settings → Passwords &amp; accounts</em> and remove Google (and any other) accounts, plus any extra users or work profile. Your apps and games stay where they are — you sign back in at step 3.</li>
+          <li><strong>Turn on USB debugging:</strong> open <em>Settings → About tablet/phone</em>, tap <em>Build number</em> 7 times, then open <em>Settings → System → Developer options</em> and turn on <em>USB debugging</em>.</li>
+        </ul>
+      </div>
+      <div data-i18n="nl">
+        <ul class="clean">
+          <li><strong>Installeer KinderKiosk</strong> eerst op de tablet of telefoon.</li>
+          <li><strong>Log tijdelijk uit bij accounts:</strong> ga naar <em>Instellingen → Wachtwoorden en accounts</em> en verwijder Google (en eventuele andere accounts), plus extra gebruikers of een werkprofiel. Je apps en spellen blijven gewoon staan — bij stap 3 log je weer in.</li>
+          <li><strong>Zet USB-foutopsporing aan:</strong> ga naar <em>Instellingen → Over de tablet/telefoon</em>, tik 7 keer op <em>Buildnummer</em>, open daarna <em>Instellingen → Systeem → Ontwikkelaarsopties</em> en zet <em>USB-foutopsporing</em> aan.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="step-head">
+        <span class="step-badge">2</span>
+        <h2>
+          <span data-i18n="en">Connect via USB and enable Full Lock</span>
+          <span data-i18n="nl">Sluit aan via USB en zet volledige vergrendeling aan</span>
+        </h2>
+      </div>
+      <div data-i18n="en">
+        <p>Plug the tablet or phone into this computer with a USB data cable, then click the button below in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong>. Everything runs locally in your browser — nothing is uploaded anywhere.</p>
+      </div>
+      <div data-i18n="nl">
+        <p>Sluit de tablet of telefoon met een USB-datakabel aan op deze computer en klik hieronder op de knop in <strong>Google Chrome</strong> of <strong>Microsoft Edge</strong>. Alles draait lokaal in je browser — er wordt niets verstuurd.</p>
+      </div>
+
+      <div id="browser-warning" class="status-box warn">
+        <span data-i18n="en">Your current browser does not support WebUSB. Open <strong>kinderkiosk.org/setup</strong> in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> on a computer, or use the manual command below.</span>
+        <span data-i18n="nl">Je huidige browser ondersteunt geen WebUSB. Open <strong>kinderkiosk.org/setup</strong> in <strong>Google Chrome</strong> of <strong>Microsoft Edge</strong> op een computer, of gebruik het handmatige commando hieronder.</span>
+      </div>
+
+      <div class="actions">
+        <button id="lock-btn" type="button" class="btn btn-primary">
+          <span data-i18n="en">Connect &amp; Enable Full Lock</span>
+          <span data-i18n="nl">Verbinden &amp; volledige vergrendeling aanzetten</span>
+        </button>
+      </div>
+
+      <div id="status-box" class="status-box" role="status" aria-live="polite"></div>
+
+      <details>
+        <summary>
+          <span data-i18n="en">Prefer the command line (adb)?</span>
+          <span data-i18n="nl">Liever via de opdrachtregel (adb)?</span>
+        </summary>
+        <div data-i18n="en">
+          <p>With Android Platform Tools installed, run this single command:</p>
+        </div>
+        <div data-i18n="nl">
+          <p>Met Android Platform Tools geïnstalleerd voer je dit ene commando uit:</p>
+        </div>
+        <pre class="cmd">adb shell dpm set-device-owner nl.speelhoek/.KioskAdminReceiver</pre>
+        <button id="copy-cmd" type="button" class="btn btn-outline" style="padding: 9px 18px; font-size: 0.92rem;">
+          <span data-i18n="en">Copy command</span>
+          <span data-i18n="nl">Commando kopiëren</span>
+        </button>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="step-head">
+        <span class="step-badge">3</span>
+        <h2>
+          <span data-i18n="en">Finish on the device</span>
+          <span data-i18n="nl">Afronden op het apparaat</span>
+        </h2>
+      </div>
+      <div data-i18n="en">
+        <ul class="clean">
+          <li>Unplug the USB cable and switch <strong>USB debugging</strong> (and Developer options) back off.</li>
+          <li>Sign back in to Google with <strong>your own parent account</strong> (not your child's Family Link account, which conflicts with Android's device-owner mode). Google may label it a "work account" — just enter your own email address.</li>
+          <li>Open KinderKiosk, choose games and websites, and tap <strong>Start Kids mode</strong>.</li>
+        </ul>
+      </div>
+      <div data-i18n="nl">
+        <ul class="clean">
+          <li>Haal de USB-kabel los en zet <strong>USB-foutopsporing</strong> (en Ontwikkelaarsopties) weer uit.</li>
+          <li>Log weer in bij Google met <strong>je eigen ouderaccount</strong> (niet het Family Link-account van je kind, want dat werkt niet samen met apparaatbeheer). Google noemt het mogelijk een „werkaccount” — vul gewoon je eigen e-mailadres in.</li>
+          <li>Open KinderKiosk, kies spellen en websites en tik op <strong>Kindermodus starten</strong>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <svg class="footer-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,32 Q360,74 720,28 Q1080,-12 1440,36 L1440,70 L0,70 Z" fill="#22193F"/>
+  </svg>
+  <footer>
+    <div class="wrap foot">
+      <div class="foot-brand">
+        <img src="/favicon.svg" alt="">
+        <span>KinderKiosk</span>
+      </div>
+      <div class="foot-links">
+        <a href="/"><span data-i18n="en">Home</span><span data-i18n="nl">Start</span></a>
+        <a href="/support/"><span data-i18n="en">Support &amp; FAQ</span><span data-i18n="nl">Hulp &amp; vragen</span></a>
+        <a href="/privacy/"><span data-i18n="en">Privacy Policy</span><span data-i18n="nl">Privacybeleid</span></a>
+        <a href="mailto:support@kinderkiosk.org">support@kinderkiosk.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    const lockBtn = document.getElementById('lock-btn');
+    const statusBox = document.getElementById('status-box');
+    const browserWarning = document.getElementById('browser-warning');
+    const copyCmdBtn = document.getElementById('copy-cmd');
+    const CMD = 'dpm set-device-owner nl.speelhoek/.KioskAdminReceiver';
+
+    function isNl() {
+      return document.documentElement.getAttribute('data-lang') === 'nl';
+    }
+
+    function t(en, nl) {
+      return isNl() ? nl : en;
+    }
+
+    function showStatus(kind, html) {
+      statusBox.className = 'status-box show ' + kind;
+      statusBox.innerHTML = html;
+    }
+
+    if (!('usb' in navigator)) {
+      browserWarning.classList.add('show');
+      lockBtn.disabled = true;
+    }
+
+    copyCmdBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('adb shell ' + CMD);
+        copyCmdBtn.textContent = t('Copied!', 'Gekopieerd!');
+        setTimeout(() => {
+          copyCmdBtn.innerHTML = '<span data-i18n="en">Copy command</span><span data-i18n="nl">Commando kopiëren</span>';
+        }, 2000);
+      } catch (_) {}
+    });
+
+    function explainOutput(raw) {
+      const text = (raw || '').trim();
+      const lower = text.toLowerCase();
+
+      if (lower.includes('success')) {
+        return {
+          kind: 'ok',
+          msg: t(
+            '<strong>Full Lock is now active!</strong> You can unplug the USB cable, switch USB debugging off, and sign back in to Google on the device.',
+            '<strong>Volledige vergrendeling is nu actief!</strong> Je kunt de USB-kabel loshalen, USB-foutopsporing uitzetten en weer inloggen bij Google op het apparaat.'
+          )
+        };
+      }
+      if (lower.includes('already set') || lower.includes('already the device owner') || lower.includes('already has a device owner')) {
+        return {
+          kind: 'ok',
+          msg: t(
+            '<strong>Already set:</strong> Full Lock is already active on this device.',
+            '<strong>Al ingesteld:</strong> Volledige vergrendeling is al actief op dit apparaat.'
+          )
+        };
+      }
+      if (lower.includes('account') || lower.includes('profile owner')) {
+        return {
+          kind: 'err',
+          msg: t(
+            '<strong>Accounts are still on the device.</strong> Remove all Google and other accounts in <em>Settings → Passwords &amp; accounts</em> (your apps stay), then click the button again.',
+            '<strong>Er staan nog accounts op het apparaat.</strong> Verwijder tijdelijk alle Google- en andere accounts via <em>Instellingen → Wachtwoorden en accounts</em> (je apps blijven staan) en klik opnieuw op de knop.'
+          )
+        };
+      }
+      if (lower.includes('several users') || lower.includes('multiple users') || lower.includes('more than one user')) {
+        return {
+          kind: 'err',
+          msg: t(
+            '<strong>Extra users or profiles detected.</strong> Remove extra users (<em>Settings → Users</em>), work profiles, Private Space, or Samsung Secure Folder, then try again.',
+            '<strong>Extra gebruikers of profielen gevonden.</strong> Verwijder eerst extra gebruikers (<em>Instellingen → Gebruikers</em>), een werkprofiel, Privéruimte of Beveiligde map en probeer opnieuw.'
+          )
+        };
+      }
+      if (lower.includes('unknown admin') || lower.includes('not installed')) {
+        return {
+          kind: 'err',
+          msg: t(
+            '<strong>KinderKiosk was not found on this device.</strong> Install KinderKiosk first, then click the button again.',
+            '<strong>KinderKiosk is niet gevonden op dit apparaat.</strong> Installeer KinderKiosk eerst en klik daarna opnieuw op de knop.'
+          )
+        };
+      }
+      return {
+        kind: 'err',
+        msg: t('Could not enable Full Lock:', 'Volledige vergrendeling aanzetten is niet gelukt:') +
+          '<pre class="cmd" style="margin-top:8px;">' + text.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])) + '</pre>'
+      };
+    }
+
+    lockBtn.addEventListener('click', async () => {
+      lockBtn.disabled = true;
+      let adb = null;
+      try {
+        showStatus('info', t(
+          'Loading USB setup module…',
+          'USB-instelmodule laden…'
+        ));
+
+        const [
+          { Adb, AdbDaemonTransport },
+          { AdbDaemonWebUsbDeviceManager },
+          { default: AdbWebCredentialStore }
+        ] = await Promise.all([
+          import('https://esm.sh/@yume-chan/adb@2.1.0'),
+          import('https://esm.sh/@yume-chan/adb-daemon-webusb@2.1.0'),
+          import('https://esm.sh/@yume-chan/adb-credential-web@2.1.0')
+        ]);
+
+        const manager = AdbDaemonWebUsbDeviceManager.BROWSER;
+        if (!manager) {
+          browserWarning.classList.add('show');
+          return;
+        }
+
+        showStatus('info', t(
+          'Select your Android tablet or phone in the browser popup…',
+          'Kies je Android-tablet of telefoon in de pop-up van je browser…'
+        ));
+
+        const device = await manager.requestDevice();
+        if (!device) {
+          showStatus('warn', t(
+            'No device selected. Make sure the USB cable is plugged in and USB debugging is turned on.',
+            'Geen apparaat gekozen. Controleer of de USB-kabel is aangesloten en USB-foutopsporing aan staat.'
+          ));
+          return;
+        }
+
+        showStatus('info', t(
+          'Connecting… If the device asks <strong>"Allow USB debugging?"</strong>, tap <strong>Allow</strong>.',
+          'Verbinden… Vraagt het apparaat <strong>„USB-foutopsporing toestaan?”</strong>, tik dan op <strong>Toestaan</strong>.'
+        ));
+
+        const connection = await device.connect();
+        const credentialStore = new AdbWebCredentialStore('KinderKiosk');
+        const transport = await AdbDaemonTransport.authenticate({
+          serial: device.serial,
+          connection,
+          credentialStore,
+        });
+        adb = new Adb(transport);
+
+        showStatus('info', t(
+          'Activating Full Lock on the device…',
+          'Volledige vergrendeling activeren op het apparaat…'
+        ));
+
+        const output = await Promise.race([
+          adb.subprocess.noneProtocol.spawnWaitText(CMD),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 15000))
+        ]);
+
+        const result = explainOutput(output);
+        showStatus(result.kind, result.msg);
+      } catch (err) {
+        const msg = (err && err.message) ? err.message : String(err);
+        const lower = msg.toLowerCase();
+        if (lower.includes('claim') || lower.includes('busy') || lower.includes('unable to claim')) {
+          showStatus('err', t(
+            '<strong>USB connection is busy.</strong> Another program (such as Android Studio or a local adb server) is currently using USB debugging. Close it or run <code>adb kill-server</code>, then try again.',
+            '<strong>USB-verbinding is bezet.</strong> Een ander programma (zoals Android Studio of adb) gebruikt USB-foutopsporing. Sluit dat af of voer <code>adb kill-server</code> uit en probeer opnieuw.'
+          ));
+        } else if (lower.includes('timeout')) {
+          showStatus('warn', t(
+            'Timed out waiting for a reply. Check KinderKiosk on the device — Full Lock may already be active.',
+            'Wachten op antwoord duurde te lang. Kijk in KinderKiosk op het apparaat — mogelijk is de volledige vergrendeling al actief.'
+          ));
+        } else {
+          showStatus('err', t(
+            'Could not connect: ',
+            'Verbinden is niet gelukt: '
+          ) + msg.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])));
+        }
+      } finally {
+        try { if (adb) await adb.close(); } catch (_) {}
+        lockBtn.disabled = !('usb' in navigator);
+      }
+    });
+  </script>
+</body>
+</html>
