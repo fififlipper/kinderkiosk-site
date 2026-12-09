@@ -39,8 +39,9 @@ html {
   background: var(--bg);
   line-height: 1.6;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
-body { margin: 0; overflow-x: hidden; }
+body { margin: 0; overflow-x: clip; }
 a { color: var(--blue); text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
 
@@ -668,4 +669,59 @@ html[data-lang="nl"] [data-i18n="en"] { display: none !important; }
   .float-top-left { left: 4px; top: -14px; }
   .float-bot-right { right: 4px; bottom: -14px; }
   .sky-sun { width: 128px; height: 128px; top: -36px; right: -36px; }
+}
+
+@media (max-width: 760px) {
+  .wrap, .wrap-narrow { padding: 0 16px; }
+  .nav {
+    min-height: 0; padding: 10px 0 10px;
+    gap: 10px 12px; justify-content: space-between;
+  }
+  .brand { font-size: 1.24rem; gap: 8px; }
+  .brand img { width: 32px; height: 34px; }
+  .lang-toggle { margin-left: auto; }
+  .nav-links {
+    order: 3; flex-basis: 100%; width: 100%; margin-left: 0;
+    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; gap: 14px;
+    padding: 8px 2px 2px;
+    border-top: 1px solid rgba(34, 25, 63, 0.08);
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { font-size: 0.9rem; white-space: nowrap; flex: none; }
+  .nav-links a.nav-cta {
+    padding: 5px 13px; font-size: 0.86rem;
+    border-width: 1.5px; box-shadow: none;
+  }
+
+  /* Tighter, cleaner cards & hero mockups on mobile */
+  main.subpage { padding: 26px 0 56px; }
+  .sky-hero { padding: 28px 0 92px; }
+  h1 { font-size: clamp(2rem, 8.2vw, 2.6rem); }
+  h2 { font-size: clamp(1.55rem, 6.2vw, 2rem); }
+  .hero-lead { font-size: 1.02rem; }
+  .sticker-tag {
+    transform: none; font-size: 0.84rem; padding: 6px 13px;
+    border-width: 2px; box-shadow: 0 3px 0 var(--ink);
+  }
+  .actions { gap: 10px; margin-top: 20px; }
+  .btn { padding: 12px 20px; font-size: 0.98rem; border-width: 2px; box-shadow: 0 4px 0 var(--ink); }
+  .tablet-frame { border-radius: 24px; padding: 9px; }
+  .tablet-screen { border-radius: 15px; padding: 12px 14px 16px; }
+  .tablet-tiles { width: 88%; gap: 8px; }
+  .k-tile { padding: 7px 5px 6px; border-width: 2px; border-radius: 13px; gap: 5px; box-shadow: 0 3px 0 var(--ink); }
+  .k-tile-icon { width: 34px; height: 34px; border-radius: 9px; border-width: 1.5px; }
+  .k-tile-pill { font-size: 0.56rem; padding: 2px 6px; border-width: 1.5px; }
+  .float-sticker {
+    font-size: 0.78rem; padding: 6px 11px; border-radius: 14px;
+    border-width: 2px; box-shadow: 0 3px 0 var(--ink);
+  }
+  .float-top-left { left: 6px; top: -10px; }
+  .float-bot-right { right: 6px; bottom: -10px; }
+  .iphone-wrap { width: min(284px, calc(100% - 12px)); }
+  .card { padding: 20px 18px; border-width: 2px; border-radius: 22px; box-shadow: 0 4px 0 rgba(34, 25, 63, 0.12); }
+  .choice-card { padding: 18px; border-width: 2px; border-radius: 22px; box-shadow: 0 4px 0 var(--ink); }
+  .toy-card, .scene-card, .step-tile { padding: 24px 20px; border-width: 2px; border-radius: 24px; box-shadow: 0 5px 0 var(--ink); }
+  .mint-band, .cta-banner { padding: 26px 18px; border-width: 2px; border-radius: 26px; box-shadow: 0 6px 0 var(--ink); }
+  .compare-wrap { border-width: 2px; border-radius: 22px; box-shadow: 0 5px 0 var(--ink); }
 }
