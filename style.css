@@ -551,6 +551,91 @@ details { margin-top: 16px; }
 summary { cursor: pointer; font-weight: 700; color: var(--blue); }
 details[open] summary { margin-bottom: 8px; }
 
+/* Setup Chooser Cards (Android / Apple, QR vs USB) */
+.choice-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+  margin-top: 14px;
+}
+.choice-card {
+  appearance: none; -webkit-appearance: none;
+  text-align: left; font: inherit; color: var(--ink);
+  background: var(--surface); border: 2.5px solid var(--ink); border-radius: 26px;
+  box-shadow: 0 6px 0 var(--ink); padding: 22px 22px 24px; cursor: pointer;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+.choice-card:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--ink); background: #f8fbff; }
+.choice-card:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--ink); }
+.choice-card.selected {
+  background: #e5f8ee; border-color: var(--ink);
+  box-shadow: 0 6px 0 var(--ink), inset 0 0 0 2px var(--green);
+}
+.choice-card.selected-blue {
+  background: #e8f1ff; border-color: var(--ink);
+  box-shadow: 0 6px 0 var(--ink), inset 0 0 0 2px var(--blue);
+}
+.choice-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.choice-icon {
+  width: 48px; height: 48px; border-radius: 16px; border: 2.5px solid var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+.choice-pill {
+  display: inline-flex; align-items: center;
+  background: var(--yellow); color: var(--ink); border: 2px solid var(--ink);
+  border-radius: 999px; padding: 3px 10px;
+  font-family: var(--display); font-weight: 700; font-size: 0.76rem;
+}
+.choice-pill-soft { background: var(--soft); border-color: var(--line); color: var(--muted); }
+.choice-card h3 { margin: 2px 0 0; font-size: 1.24rem; }
+.choice-card p { margin: 0; font-size: 0.94rem; color: var(--muted); line-height: 1.45; }
+
+.setup-panel { display: none; animation: fadeSlide 0.18s ease; }
+.setup-panel.active { display: block; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.wizard-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 18px; flex-wrap: wrap;
+}
+.wizard-back {
+  appearance: none; -webkit-appearance: none;
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--soft); color: var(--ink); border: 2px solid var(--ink);
+  border-radius: 999px; padding: 7px 16px; cursor: pointer;
+  font-family: var(--display); font-weight: 600; font-size: 0.92rem;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.wizard-back:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); background: #fff; }
+.wizard-back:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--ink); }
+.wizard-crumb {
+  font-family: var(--display); font-weight: 600; font-size: 0.9rem; color: var(--muted);
+}
+
+.qr-box {
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+  background: var(--soft); border: 2px dashed #9bb4dc; border-radius: 22px;
+  padding: 20px 22px; margin: 16px 0 4px;
+}
+.qr-placeholder {
+  width: 136px; height: 136px; flex: none;
+  background: #fff; border: 2.5px solid var(--ink); border-radius: 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; text-align: center; padding: 10px;
+}
+.qr-placeholder svg { width: 58px; height: 58px; color: var(--ink); opacity: 0.85; }
+.qr-placeholder span { font-family: var(--display); font-size: 0.74rem; font-weight: 700; color: var(--muted); line-height: 1.2; }
+.qr-copy { flex: 1; min-width: 220px; }
+
+.search-tip {
+  background: var(--sun-band); border: 2px solid var(--ink); border-radius: 16px;
+  padding: 12px 16px; margin-top: 12px; font-size: 0.93rem; color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .choice-grid { grid-template-columns: 1fr; }
+}
+
 /* =========================================================
    Playful Deep-Ink Footer
    ========================================================= */
