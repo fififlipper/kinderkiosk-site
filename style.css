@@ -216,7 +216,7 @@ p:last-child { margin-bottom: 0; }
   overflow: hidden; flex: none;
   display: flex; align-items: center; justify-content: center;
 }
-.k-tile-icon svg { width: 100%; height: 100%; display: block; }
+.k-tile-icon svg, .k-tile-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .k-tile-pill {
   background: #fff; color: var(--ink);
   border: 2px solid var(--ink); border-radius: 999px;
@@ -319,7 +319,7 @@ p:last-child { margin-bottom: 0; }
   width: 30px; height: 30px; border-radius: 8px; overflow: hidden; flex: none;
   border: 1.5px solid rgba(34,25,63,0.18); background: #fff;
 }
-.ps-app-icon svg { width: 100%; height: 100%; display: block; }
+.ps-app-icon svg, .ps-app-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .ps-row-text { flex: 1; min-width: 0; }
 .ps-row-name { font-size: 0.74rem; font-weight: 600; color: #161d1a; line-height: 1.2; }
 .ps-row-sub { font-size: 0.62rem; color: #404944; margin-top: 1px; }
